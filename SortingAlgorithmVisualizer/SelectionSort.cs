@@ -51,6 +51,7 @@ namespace SortingAlgorithmVisualizer {
                 swaps++;
             }
             i++;
+            //Thread.Sleep(5);
         }
         private void DrawBar(int position, int height) {
             g.FillRectangle(BlackBrush, position, 0, 1, MaxVal);
@@ -68,7 +69,7 @@ namespace SortingAlgorithmVisualizer {
 
         public void ReDraw() {
             for ( int i = 0; i < arr.Length - 1; i++ ) {
-                g.FillRectangle(new System.Drawing.SolidBrush(System.Drawing.Color.White), i, MaxVal - arr[i], 1, MaxVal);
+                g.FillRectangle(Brushes.White, i, MaxVal - arr[i], 1, MaxVal);
             }
         }
     }

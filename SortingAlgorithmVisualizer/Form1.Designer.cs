@@ -35,6 +35,7 @@
             buttonPause = new Button();
             output1 = new RichTextBox();
             shuffleToggle = new CheckBox();
+            toggleDelay = new CheckBox();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -150,11 +151,22 @@
             shuffleToggle.Text = "Shuffle";
             shuffleToggle.UseVisualStyleBackColor = true;
             // 
+            // toggleDelay
+            // 
+            toggleDelay.AutoSize = true;
+            toggleDelay.Location = new Point(116, 72);
+            toggleDelay.Name = "toggleDelay";
+            toggleDelay.Size = new Size(55, 19);
+            toggleDelay.TabIndex = 9;
+            toggleDelay.Text = "Delay";
+            toggleDelay.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1347, 628);
+            Controls.Add(toggleDelay);
             Controls.Add(shuffleToggle);
             Controls.Add(output1);
             Controls.Add(buttonPause);
@@ -187,5 +199,6 @@
         private Button buttonPause;
         private RichTextBox output1;
         private CheckBox shuffleToggle;
+        private CheckBox toggleDelay;
     }
 }

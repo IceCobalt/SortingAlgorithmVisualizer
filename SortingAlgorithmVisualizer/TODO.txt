@@ -4,14 +4,18 @@ Not really in any order
 fix memory issues with reset button
 fix memory issues with pause/resume button
 	-both create a new sorter/bgw instance, is there a way to resuse the one already doing work?
+starting, pausing, then resetting the sort will cause the pause/resume button to break
 
 #Eventually
 optimize graphics update (can make 2x faster)
 change colors to tell which node is being swapped with what
 add timer for algorithm
 	-mostly implemented
-add stats (swaps, checks, etc.) (using System.Diagnostics)
 add sounds
+resizing the window after starting a sort messes yp all the graphics
+	-apparently its fixible by using a bitmap, but I dont want to redo everything (yet)
+	add delay button with configurable timing
+	add colors for read vs swap
 
 #Would be cool but prob won't happen
 

@@ -39,6 +39,16 @@ namespace SortingAlgorithmVisualizer {
             output.AppendText(text);
             output1.ScrollToCaret();
         }
+        private void reDraw() {
+            if ( arr == null || g == null )
+                return;
+            int NumEntries = arr.Length;
+            int MaxVal = arr.Max();
+            for ( int i = 0; i < NumEntries; i++ ) {
+                g.FillRectangle(Brushes.Black, i, 0, 1, MaxVal);
+                g.FillRectangle(Brushes.White, i, MaxVal - arr[i], 1, arr[i]);
+            }
+        }
 
         private void giveClassOutput( string message ) { // for other classes to send output
             outputLine(output1, message + Environment.NewLine);
@@ -49,16 +59,19 @@ namespace SortingAlgorithmVisualizer {
         }
 
         private void buttonStart_Click( object sender, EventArgs e ) {
+
+
             if ( arr == null ) buttonReset_Click(null, null);
 
             bgw = new BackgroundWorker(); //do the work in a background thread
             bgw.WorkerSupportsCancellation = true; //make sure it can cancel
-            bgw.DoWork += new DoWorkEventHandler(bgw_Task); //add event handler when it runs
-            bgw.RunWorkerCompleted += new RunWorkerCompletedEventHandler(bgw_Completed);
+            bgw.DoWork += new DoWorkEventHandler(Bgw_Task); //add event handler when it runs
+            bgw.RunWorkerCompleted += new RunWorkerCompletedEventHandler(Bgw_Completed);
             bgw.RunWorkerAsync(argument: comboBox1.SelectedItem);
+            //i wanted the bgw_Task and bgw_Completed to use lowercase, but compiler wants uppercase and throws a warning if I dont (gg)
+
 
             timer.Restart();
-
 
             buttonStart.Enabled = false;
             comboBox1.Enabled = false;
@@ -68,23 +81,23 @@ namespace SortingAlgorithmVisualizer {
         }
 
         private void buttonPause_Click( object sender, EventArgs e ) {
-            if (!Paused) {
+            if ( bgw == null || arr == null ) //get rid of "may be null" warnings, though it would never actually happen probably
+                return;
+            if ( !Paused ) {
                 bgw.CancelAsync();
                 Paused = true;
                 timer.Stop();
                 buttonReset.Enabled = true;
             } else {
-                if (bgw.IsBusy) return;
+                if ( bgw.IsBusy ) return;
                 //int NumEntries = panel1.Width;
-                //int MaxVal = panel1.Height;
+                //int MaxVal = panel1.Height; 
                 int NumEntries = arr.Length; //prevents out of bounds arr
                 int MaxVal = arr.Max();
                 Paused = false;
-
-                for (int i = 0; i < NumEntries; i++ ) {
-                    g.FillRectangle(new System.Drawing.SolidBrush(System.Drawing.Color.Black), i, 0, 1, MaxVal);
-                    g.FillRectangle(new System.Drawing.SolidBrush(System.Drawing.Color.White), i, MaxVal - arr[i], 1, MaxVal);
-                }
+                if ( g == null )
+                    return;
+                reDraw();
                 bgw.RunWorkerAsync(argument: comboBox1.SelectedItem);
                 buttonReset.Enabled = false;
                 timer.Start();
@@ -102,8 +115,8 @@ namespace SortingAlgorithmVisualizer {
                 //when drawing bars, make sure the value stays in bounds
                 //if window is wider than it is tall, we run out of values since we are setting the max value
                 //to the height of the window. so we just generate values until we hit the max value then start over
-                if ( i < (MaxVal * overflow) )
-                    arr[i] = i - ((overflow - 1) * MaxVal);
+                if ( i < ( MaxVal * overflow ) )
+                    arr[i] = i - ( ( overflow - 1 ) * MaxVal );
                 else {
                     arr[i] = i - ( MaxVal * overflow );
                     overflow++;
@@ -120,10 +133,14 @@ namespace SortingAlgorithmVisualizer {
         }
         #region BackgroundStuff
         //group all the background stuff here
-        public void bgw_Task( object sender, System.ComponentModel.DoWorkEventArgs e ) { //what caused the event, and the arguments
-            BackgroundWorker bw = sender as BackgroundWorker;
-            string SortEngineName = (string)e.Argument;
-            Type type = Type.GetType("SortingAlgorithmVisualizer." + SortEngineName);
+        public void Bgw_Task( object? sender, System.ComponentModel.DoWorkEventArgs e ) { //what caused the event, and the arguments
+
+            BackgroundWorker? bw = sender as BackgroundWorker;
+            string? SortEngineName = e.Argument as string;
+            Type? type = Type.GetType("SortingAlgorithmVisualizer." + SortEngineName);
+            if ( type == null || bw == null || bgw == null || arr == null || g == null )
+                return; // lots of "could be null" warnings here, so we will double check in case
+            //nothing should be null at this point, but I do not want to leave compiler warnings active
             var constructors = type.GetConstructors();
             try {
                 //make a new object that could be any specific type of sorting algorithm. We dont know it in advance
@@ -137,7 +154,7 @@ namespace SortingAlgorithmVisualizer {
             }
         }
 
-        private void bgw_Completed( object? sender, RunWorkerCompletedEventArgs e ) {
+        private void Bgw_Completed( object? sender, RunWorkerCompletedEventArgs e ) {
             if ( !Paused ) {//dont run it bgw ended via pause 
                 timer.Stop();
                 outputLine(output1, $"Time elapsed: {timer.Elapsed.TotalMilliseconds:f0} ms");

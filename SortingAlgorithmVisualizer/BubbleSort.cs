@@ -53,7 +53,7 @@ namespace SortingAlgorithmVisualizer {
         private void DrawBar(int position, int height) {
             g.FillRectangle(BlackBrush, position, 0, 1, MaxVal);
             g.FillRectangle(WhiteBrush, position, MaxVal - arr[position], 1, height);
-        }
+        } 
 
         public bool IsSorted() { //if every spot i is less than spot i + 1, the arr is sorted
             for ( int i = 0; i < arr.Length - 1; i++ ) {
@@ -65,7 +65,7 @@ namespace SortingAlgorithmVisualizer {
 
         public void ReDraw() {
             for (int i = 0; i < arr.Length - 1; i++ ) {
-                g.FillRectangle( new System.Drawing.SolidBrush( System.Drawing.Color.White ), i, MaxVal - arr[i], 1, MaxVal );
+                g.FillRectangle(WhiteBrush, i, MaxVal - arr[i], 1, arr[i]);
             }
         }
     }
