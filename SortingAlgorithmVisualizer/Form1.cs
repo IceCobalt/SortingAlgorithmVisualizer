@@ -77,6 +77,8 @@ namespace SortingAlgorithmVisualizer {
             comboBox1.Enabled = false;
             buttonReset.Enabled = false;
             buttonPause.Enabled = true;
+            toggleDelay.Enabled = false;
+            numericDelay.Enabled = false;
 
         }
 
@@ -131,6 +133,7 @@ namespace SortingAlgorithmVisualizer {
             buttonStart.Enabled = true;
             buttonPause.Enabled = false;
         }
+
         #region BackgroundStuff
         //group all the background stuff here
         public void Bgw_Task( object? sender, System.ComponentModel.DoWorkEventArgs e ) { //what caused the event, and the arguments
@@ -147,6 +150,8 @@ namespace SortingAlgorithmVisualizer {
                 var outputPerms = giveClassOutput;
                 ISorter sort = ( ISorter )constructors[0].Invoke(new object[] { arr, g, panel1.Height, outputPerms });
                 while ( !sort.IsSorted() && ( !bgw.CancellationPending ) ) {
+                    if (toggleDelay.Checked)
+                        Thread.Sleep((int)numericDelay.Value);
                     sort.NextStep();
                 }
             } catch ( Exception ex ) {
@@ -161,6 +166,8 @@ namespace SortingAlgorithmVisualizer {
                 comboBox1.Enabled = true;
                 buttonReset.Enabled = true;
                 buttonPause.Enabled = false;
+                toggleDelay.Enabled = true;
+                numericDelay.Enabled = true;
             }
         }
 

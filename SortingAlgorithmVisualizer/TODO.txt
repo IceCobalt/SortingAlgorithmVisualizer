@@ -5,6 +5,7 @@ fix memory issues with reset button
 fix memory issues with pause/resume button
 	-both create a new sorter/bgw instance, is there a way to resuse the one already doing work?
 starting, pausing, then resetting the sort will cause the pause/resume button to break
+	-tom said to just add a destructor to the class
 
 #Eventually
 optimize graphics update (can make 2x faster)
@@ -16,6 +17,7 @@ resizing the window after starting a sort messes yp all the graphics
 	-apparently its fixible by using a bitmap, but I dont want to redo everything (yet)
 	add delay button with configurable timing
 	add colors for read vs swap
+
 
 #Would be cool but prob won't happen
 
