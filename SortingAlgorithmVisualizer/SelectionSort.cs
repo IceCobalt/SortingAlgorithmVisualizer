@@ -13,7 +13,6 @@ namespace SortingAlgorithmVisualizer {
         Brush WhiteBrush = new System.Drawing.SolidBrush(System.Drawing.Color.White);
         Brush BlackBrush = new System.Drawing.SolidBrush(System.Drawing.Color.Black);
         Brush GreenBrush = new System.Drawing.SolidBrush(System.Drawing.Color.Green);
-        Brush RedBrush = new System.Drawing.SolidBrush(System.Drawing.Color.Red);
         private int comparisons = 0;
         private int swaps = 0;
 
@@ -28,8 +27,10 @@ namespace SortingAlgorithmVisualizer {
         }
         private int i = 0;
         public void NextStep() {
-            if ( i >= arr.Length - 1 )
+            if ( i >= arr.Length - 1 ) {
+                DrawBarWrite(i, arr[i]);
                 return;
+            }
 
             // Assume current position is minimum
             int min = i;
@@ -47,25 +48,28 @@ namespace SortingAlgorithmVisualizer {
                 arr[i] = arr[min];
                 arr[min] = tmp;
 
-                DrawBarWrite(i, arr[i]);
-                DrawBar(min, arr[min]);
+                
 
                 swaps++;
             }
+            DrawBarWrite(i, arr[i]);
+            if (min != i)
+                DrawBar(min, arr[min]);
             i++;
         }
         
+        private void DrawBar(int position, int height) {
+            g.FillRectangle(BlackBrush, position, 0, 1, MaxVal);
+            g.FillRectangle(WhiteBrush, position, MaxVal - arr[position], 1, height);
+            //log?.Invoke($"Drew Rectangle at {position} with height {height} and max value {MaxVal}");
+        }
+
         private void DrawBarWrite( int position, int height ) {
             g.FillRectangle(BlackBrush, position, 0, 1, MaxVal);
             g.FillRectangle(GreenBrush, position, MaxVal - arr[position], 1, height);
             //log?.Invoke($"Drew Rectangle at {position} with height {height} and max value {MaxVal}");
         }
 
-        private void DrawBar(int position, int height) {
-            g.FillRectangle(BlackBrush, position, 0, 1, MaxVal);
-            g.FillRectangle(WhiteBrush, position, MaxVal - arr[position], 1, height);
-            //log?.Invoke($"Drew Rectangle at {position} with height {height} and max value {MaxVal}");
-        }
 
         public bool IsSorted() { //if every spot i is less than spot i + 1, the arr is sorted
             for ( int i = 0; i < arr.Length - 1; i++ ) {
@@ -80,7 +84,7 @@ namespace SortingAlgorithmVisualizer {
 
         public void ReDraw() {
             for ( int i = 0; i < arr.Length - 1; i++ ) {
-                g.FillRectangle(Brushes.White, i, MaxVal - arr[i], 1, MaxVal);
+                g.FillRectangle(Brushes.White, i, MaxVal - arr[i], 1, arr[i]);
             }
         }
     }
